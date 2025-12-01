@@ -772,10 +772,6 @@
                         statsHtml = `
             <div class="stats">
                 <div class="stat">
-                    <div class="stat-value">${actualFacesDetected}</div>
-                    <div class="stat-label">Faces Detected</div>
-                </div>
-                <div class="stat">
                     <div class="stat-value">
                         <i class="fas fa-check-circle" style="color: var(--success);"></i>
                     </div>
@@ -808,16 +804,13 @@
                     resultInfo.innerHTML = `
         <div class="result-card success">
             <h3><i class="fas fa-check-circle"></i> Privacy Protection Applied!</h3>
-            ${successMessage}
             ${statsHtml}
             ${result.debug_info ? `
             <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
                 <p><i class="fas fa-info-circle"></i> <strong>Debug Info:</strong> 
                 Original: ${result.debug_info.original_size.width}x${result.debug_info.original_size.height}px | 
                 Processed: ${result.debug_info.processed_size.width}x${result.debug_info.processed_size.height}px</p>
-                <p style="margin-top: 0.25rem; font-size: 0.85rem; color: var(--primary);">
-                    <i class="fas fa-exclamation-triangle"></i> Note: Filtered ${result.facesDetected - actualFacesDetected} false detection(s)
-                </p>
+                
             </div>
             ` : ''}
         </div>

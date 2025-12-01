@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(express.json());
@@ -50,7 +50,7 @@ function processImageWithPython(imageData) {
       
       pythonProcess.stdout.on('data', (data) => {
         const dataStr = data.toString();
-        console.log('Python stdout:', dataStr);
+        // console.log('Python stdout:', dataStr);
         result += dataStr;
       });
       
@@ -67,7 +67,7 @@ function processImageWithPython(imageData) {
       
       pythonProcess.on('close', (code) => {
         console.log(`Python process exited with code: ${code}`);
-        console.log(`Full stdout: ${result}`);
+        // console.log(`Full stdout: ${result}`);
         console.log(`Full stderr: ${errorOutput}`);
         
         if (code === 0) {
