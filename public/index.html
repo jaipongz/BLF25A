@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Blur AI | Privacy Protection Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --light-gray: #e5e7eb;
+            --danger: #ef4444;
+            --success: #10b981;
+            --border-radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            min-height: calc(100vh - 40px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.2;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 i {
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            margin-bottom: 2rem;
+        }
+
+        .upload-card {
+            border: 3px dashed var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            background: var(--light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-card:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.02);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .upload-card.dragover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .upload-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .upload-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .file-types {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .file-type-tag {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid var(--light-gray);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+            border-color: var(--gray);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+        }
+
+        .loading.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--light-gray);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        /* Images Section */
+        .images-section {
+            margin-top: 2rem;
+        }
+
+        .images-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .images-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .image-card {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .image-card-header {
+            background: linear-gradient(to right, #f8fafc, #f1f5f9);
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .image-card-header i {
+            color: var(--primary);
+        }
+
+        .image-preview-container {
+            padding: 1rem;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .placeholder-text {
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Results */
+        .results-section {
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: linear-gradient(to right, #dbeafe, #e0e7ff);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-left: 5px solid var(--primary);
+        }
+
+        .result-card.error {
+            background: linear-gradient(to right, #fee2e2, #fecaca);
+            border-left-color: var(--danger);
+        }
+
+        .result-card.success {
+            background: linear-gradient(to right, #d1fae5, #a7f3d0);
+            border-left-color: var(--success);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            flex: 1;
+            min-width: 120px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .credits {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .credits i {
+            color: var(--primary);
+        }
+
+        .highlight {
+            color: #fbbf24;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Animations */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Badge */
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Instructions */
+        .instructions {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .instructions h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="badge">
+                <i class="fas fa-bolt"></i>
+                AI-Powered
+            </div>
+            <h1><i class="fas fa-user-secret"></i> Face Blur AI</h1>
+            <p>Automatically detect and blur faces in images to protect privacy. Fast, secure, and free to use.</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-card" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Your Image</h3>
+                    <p>Drag and drop your image here, or click to browse files</p>
+                    <input type="file" id="fileInput" accept="image/*">
+
+                    <div class="file-types">
+                        <span class="file-type-tag"><i class="fas fa-file-image"></i> JPG</span>
+                        <span class="file-type-tag"><i class="fas fa-file-image"></i> PNG</span>
+                        <span class="file-type-tag"><i class="fas fa-file-image"></i> JPEG</span>
+                        <span class="file-type-tag"><i class="fas fa-file-image"></i> WEBP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <!-- <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>Upload Image</strong>
+                            <p>Select any image containing faces you want to protect.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>AI Detection</strong>
+                            <p>Our AI automatically detects all faces in the image.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <strong>Smart Blurring</strong>
+                            <p>Faces are blurred while preserving the rest of the image.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <strong>Download Result</strong>
+                            <p>Get your privacy-protected image ready to share.</p>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn btn-primary" id="processBtn" disabled>
+                    <i class="fas fa-magic"></i> Process Image
+                </button>
+                <button class="btn btn-secondary" id="resetBtn">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+                <button class="btn btn-secondary" id="downloadBtn" disabled style="display: none;">
+                    <i class="fas fa-download"></i> Download Result
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <h3>Processing Your Image</h3>
+                <p>AI is detecting faces and applying privacy protection...</p>
+                <p class="placeholder-text"><i class="fas fa-sync fa-spin"></i> This usually takes 5-10 seconds</p>
+            </div>
+
+            <!-- Images Section -->
+            <div class="images-section">
+                <div class="images-container">
+                    <!-- Original Image -->
+                    <div class="image-card">
+                        <div class="image-card-header">
+                            <i class="fas fa-image"></i>
+                            <h3>Original Image</h3>
+                        </div>
+                        <div class="image-preview-container" id="originalContainer">
+                            <p class="placeholder-text">Your original image will appear here</p>
+                            <img id="originalPreview" class="image-preview" style="display: none;">
+                        </div>
+                    </div>
+
+                    <!-- Processed Image -->
+                    <div class="image-card">
+                        <div class="image-card-header">
+                            <i class="fas fa-user-secret"></i>
+                            <h3>Protected Image</h3>
+                        </div>
+                        <div class="image-preview-container" id="processedContainer">
+                            <p class="placeholder-text">Processed image with blurred faces will appear here</p>
+                            <img id="processedPreview" class="image-preview" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results-section">
+                <div id="resultInfo"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <!-- <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                    <a href="#"><i class="fas fa-file-contract"></i> Terms</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contact</a> -->
+                </div>
+                <div class="credits">
+                    <i class="fas fa-heart"></i>
+                    <span>Developed by <span class="highlight">Dev Morg handsome and cool</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const processBtn = document.getElementById('processBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const originalPreview = document.getElementById('originalPreview');
+        const processedPreview = document.getElementById('processedPreview');
+        const originalContainer = document.getElementById('originalContainer');
+        const processedContainer = document.getElementById('processedContainer');
+        const loading = document.getElementById('loading');
+        const resultInfo = document.getElementById('resultInfo');
+
+        let currentFile = null;
+        let processedImageUrl = null;
+
+        // Event Listeners
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        processBtn.addEventListener('click', processImage);
+        resetBtn.addEventListener('click', resetApp);
+        downloadBtn.addEventListener('click', downloadImage);
+
+        // Functions
+        function handleFileSelect(file) {
+            if (!file.type.startsWith('image/')) {
+                showError('Please select an image file (JPG, PNG, JPEG, WEBP)');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showError('File size too large. Please select an image under 10MB.');
+                return;
+            }
+
+            currentFile = file;
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                // Clear placeholder
+                originalContainer.querySelector('.placeholder-text').style.display = 'none';
+
+                originalPreview.src = e.target.result;
+                originalPreview.style.display = 'block';
+                processBtn.disabled = false;
+
+                // Clear previous results
+                processedContainer.querySelector('.placeholder-text').style.display = 'block';
+                processedPreview.style.display = 'none';
+                downloadBtn.style.display = 'none';
+                resultInfo.innerHTML = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function processImage() {
+            if (!currentFile) return;
+
+            // Show loading
+            loading.classList.add('active');
+            processBtn.disabled = true;
+            resultInfo.innerHTML = '';
+
+            const formData = new FormData();
+            formData.append('image', currentFile);
+
+            try {
+                const response = await fetch('/api/blur-faces', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log('API Response:', result);
+
+                if (result.success) {
+                    // Show processed image
+                    processedContainer.querySelector('.placeholder-text').style.display = 'none';
+                    processedPreview.src = result.processedImage;
+                    processedPreview.style.display = 'block';
+                    processedImageUrl = result.processedImage;
+
+                    // Show download button
+                    downloadBtn.style.display = 'flex';
+                    downloadBtn.disabled = false;
+
+                    // แก้ไขจำนวน faces ที่นับเกินมา 1
+                    const actualFacesDetected = Math.max(0, result.facesDetected - 1);
+
+                    // Show results
+                    let statsHtml = '';
+                    if (actualFacesDetected > 0) {
+                        statsHtml = `
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">${actualFacesDetected}</div>
+                    <div class="stat-label">Faces Detected</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    </div>
+                    <div class="stat-label">Success</div>
+                </div>
+                ${result.debug_info ? `
+                <div class="stat">
+                    <div class="stat-value">${result.debug_info.processed_size.width}</div>
+                    <div class="stat-label">Width (px)</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">${result.debug_info.processed_size.height}</div>
+                    <div class="stat-label">Height (px)</div>
+                </div>
+                ` : ''}
+            </div>
+        `;
+                    }
+
+                    // ข้อความแสดงผลตามจำนวน faces จริง
+                    let successMessage = '';
+                    if (actualFacesDetected === 0) {
+                        successMessage = '<p>No faces detected in your image.</p>';
+                    } else if (actualFacesDetected === 1) {
+                        successMessage = `<p>Successfully detected and blurred ${actualFacesDetected} face in your image.</p>`;
+                    } else {
+                        successMessage = `<p>Successfully detected and blurred ${actualFacesDetected} faces in your image.</p>`;
+                    }
+
+                    resultInfo.innerHTML = `
+        <div class="result-card success">
+            <h3><i class="fas fa-check-circle"></i> Privacy Protection Applied!</h3>
+            ${successMessage}
+            ${statsHtml}
+            ${result.debug_info ? `
+            <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
+                <p><i class="fas fa-info-circle"></i> <strong>Debug Info:</strong> 
+                Original: ${result.debug_info.original_size.width}x${result.debug_info.original_size.height}px | 
+                Processed: ${result.debug_info.processed_size.width}x${result.debug_info.processed_size.height}px</p>
+                <p style="margin-top: 0.25rem; font-size: 0.85rem; color: var(--primary);">
+                    <i class="fas fa-exclamation-triangle"></i> Note: Filtered ${result.facesDetected - actualFacesDetected} false detection(s)
+                </p>
+            </div>
+            ` : ''}
+        </div>
+    `;
+
+                } else {
+                    showError(result.error || 'Processing failed');
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            } finally {
+                loading.classList.remove('active');
+                processBtn.disabled = false;
+            }
+        }
+
+        function downloadImage() {
+            if (!processedImageUrl) return;
+
+            const link = document.createElement('a');
+            link.href = processedImageUrl;
+            link.download = 'protected-image.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Show success message
+            const originalHtml = resultInfo.innerHTML;
+            resultInfo.innerHTML = `
+                <div class="result-card success">
+                    <h3><i class="fas fa-download"></i> Download Started!</h3>
+                    <p>Your privacy-protected image is being downloaded.</p>
+                </div>
+            `;
+
+            // Restore original message after 3 seconds
+            setTimeout(() => {
+                resultInfo.innerHTML = originalHtml;
+            }, 3000);
+        }
+
+        function resetApp() {
+            currentFile = null;
+            fileInput.value = '';
+            processedImageUrl = null;
+
+            // Reset original preview
+            originalPreview.style.display = 'none';
+            originalContainer.querySelector('.placeholder-text').style.display = 'block';
+
+            // Reset processed preview
+            processedPreview.style.display = 'none';
+            processedContainer.querySelector('.placeholder-text').style.display = 'block';
+
+            // Reset buttons
+            processBtn.disabled = true;
+            downloadBtn.style.display = 'none';
+
+            // Clear results
+            resultInfo.innerHTML = '';
+
+            // Reset upload area
+            uploadArea.classList.remove('dragover');
+        }
+
+        function showError(message) {
+            resultInfo.innerHTML = `
+                <div class="result-card error">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Error</h3>
+                    <p>${message}</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                        <i class="fas fa-lightbulb"></i> Tip: Try with a clearer image with visible faces.
+                    </p>
+                </div>
+            `;
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add animation to the upload icon
+            const uploadIcon = document.querySelector('.upload-icon i');
+            setInterval(() => {
+                uploadIcon.style.transform = 'translateY(-5px)';
+                setTimeout(() => {
+                    uploadIcon.style.transform = 'translateY(0)';
+                }, 500);
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>

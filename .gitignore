@@ -1,0 +1,36 @@
+# สำหรับ Face Blur POC เฉพาะ
+
+# Uploaded images during testing
+test_face.jpg
+test_input.json
+sample_image.jpg
+
+# Python model files
+deploy.prototxt
+res10_300x300_ssd_iter_140000.caffemodel
+*.xml
+
+# Temporary processed images
+temp_*.jpg
+processed_*.jpg
+blurred_*.jpg
+
+# Server uploads temporary directory
+tmp_uploads/
+
+# Node.js server logs
+server.log
+access.log
+
+node_modules/
+venv/
+package-lock.json
+.DS_Store
+
+# Python test scripts
+test_*.py
+
+# Config files with secrets
+config.json
+secrets.json
+.env.local
