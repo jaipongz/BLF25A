@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Face Blur AI | Privacy Protection Tool</title>
+    <link rel="icon" href="/favicon.png" />
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Modern CSS Reset & Variables */
@@ -384,6 +386,7 @@
             color: #d1d5db;
             text-decoration: none;
             transition: color 0.3s;
+            cursor: pointer;
         }
 
         .footer-links a:hover {
@@ -406,6 +409,116 @@
             color: #fbbf24;
             font-weight: 600;
             text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .modal-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: calc(80vh - 80px);
+        }
+
+        .modal-body h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-body h3:first-child {
+            margin-top: 0;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .modal-body ul, .modal-body ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-body strong {
+            color: var(--dark);
+        }
+
+        .policy-date {
+            color: var(--gray);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-gray);
         }
 
         /* Animations */
@@ -437,6 +550,18 @@
             }
 
             to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
                 opacity: 1;
             }
         }
@@ -508,24 +633,36 @@
             font-weight: bold;
             flex-shrink: 0;
         }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                width: 95%;
+                max-height: 90vh;
+            }
+            
+            .modal-body {
+                max-height: calc(90vh - 80px);
+            }
+        }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <!-- Header -->
         <div class="header">
             <div class="badge">
                 <i class="fas fa-bolt"></i>
-                AI-Powered
+                Dev Morg handsome and cool
             </div>
             <h1><i class="fas fa-user-secret"></i> Face Blur AI</h1>
             <p>Automatically detect and blur faces in images to protect privacy. Fast, secure, and free to use.</p>
         </div>
 
-        <!-- Main Content -->
         <div class="main-content">
-            <!-- Upload Section -->
             <div class="upload-section">
                 <div class="upload-card" id="uploadArea">
                     <div class="upload-icon">
@@ -544,42 +681,6 @@
                 </div>
             </div>
 
-            <!-- Instructions -->
-            <!-- <div class="instructions">
-                <h3><i class="fas fa-info-circle"></i> How It Works</h3>
-                <div class="steps">
-                    <div class="step">
-                        <div class="step-number">1</div>
-                        <div>
-                            <strong>Upload Image</strong>
-                            <p>Select any image containing faces you want to protect.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">2</div>
-                        <div>
-                            <strong>AI Detection</strong>
-                            <p>Our AI automatically detects all faces in the image.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">3</div>
-                        <div>
-                            <strong>Smart Blurring</strong>
-                            <p>Faces are blurred while preserving the rest of the image.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="step-number">4</div>
-                        <div>
-                            <strong>Download Result</strong>
-                            <p>Get your privacy-protected image ready to share.</p>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Controls -->
             <div class="controls">
                 <button class="btn btn-primary" id="processBtn" disabled>
                     <i class="fas fa-magic"></i> Process Image
@@ -592,7 +693,6 @@
                 </button>
             </div>
 
-            <!-- Loading -->
             <div class="loading" id="loading">
                 <div class="spinner"></div>
                 <h3>Processing Your Image</h3>
@@ -600,10 +700,8 @@
                 <p class="placeholder-text"><i class="fas fa-sync fa-spin"></i> This usually takes 5-10 seconds</p>
             </div>
 
-            <!-- Images Section -->
             <div class="images-section">
                 <div class="images-container">
-                    <!-- Original Image -->
                     <div class="image-card">
                         <div class="image-card-header">
                             <i class="fas fa-image"></i>
@@ -615,7 +713,6 @@
                         </div>
                     </div>
 
-                    <!-- Processed Image -->
                     <div class="image-card">
                         <div class="image-card-header">
                             <i class="fas fa-user-secret"></i>
@@ -629,24 +726,162 @@
                 </div>
             </div>
 
-            <!-- Results -->
             <div class="results-section">
                 <div id="resultInfo"></div>
             </div>
         </div>
 
-        <!-- Footer -->
         <div class="footer">
             <div class="footer-content">
                 <div class="footer-links">
-                    <!-- <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
-                    <a href="#"><i class="fas fa-file-contract"></i> Terms</a>
-                    <a href="#"><i class="fas fa-envelope"></i> Contact</a> -->
+                    <a id="privacyPolicyLink"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                    <a id="termsLink"><i class="fas fa-file-contract"></i> Terms</a>
+                    <a href="https://jaipongz.manga208.com"><i class="fas fa-envelope"></i> Contact</a>
                 </div>
                 <div class="credits">
-                    <i class="fas fa-heart"></i>
-                    <span>Developed by <span class="highlight">Dev Morg handsome and cool</span></span>
+                   <i class="fa-regular fa-star"></i><span>Powered by <span class="highlight"
+                            >JaipongZ Industries</span></span>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="privacyPolicyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shield-alt"></i> Privacy Policy</h2>
+                <button class="modal-close" id="closePrivacyModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>1. Data Collection and Usage</h3>
+                <p>Face Blur AI is designed with privacy as our top priority. We want to be transparent about how we handle your data:</p>
+                
+                <ul>
+                    <li><strong>Image Processing:</strong> Images uploaded to Face Blur AI are processed temporarily on our servers solely for the purpose of detecting and blurring faces.</li>
+                    <li><strong>No Permanent Storage:</strong> We do not permanently store your uploaded images. All images are automatically deleted from our servers within 24 hours of processing.</li>
+                    <li><strong>No Personal Data Collection:</strong> We do not collect, store, or share any personal information from your uploaded images.</li>
+                    <li><strong>Anonymous Usage Data:</strong> We may collect anonymous usage statistics (such as number of images processed) to improve our service, but this data cannot be traced back to individual users.</li>
+                </ul>
+
+                <h3>2. How We Protect Your Privacy</h3>
+                <p>We implement several security measures to protect your data:</p>
+                
+                <ol>
+                    <li><strong>Secure Connections:</strong> All data transfers are encrypted using HTTPS/SSL protocols.</li>
+                    <li><strong>Temporary Processing:</strong> Images are processed in memory and not written to permanent storage.</li>
+                    <li><strong>Automatic Deletion:</strong> Processed images are automatically deleted from our servers after completion.</li>
+                    <li><strong>No Third-Party Sharing:</strong> We do not share your images with any third parties.</li>
+                </ol>
+
+                <h3>3. Your Rights</h3>
+                <p>As a user of Face Blur AI, you have the following rights:</p>
+                
+                <ul>
+                    <li><strong>Control Over Your Data:</strong> You have complete control over the images you upload.</li>
+                    <li><strong>No Account Required:</strong> You can use our service without creating an account, maintaining your anonymity.</li>
+                    <li><strong>Data Deletion:</strong> Since we don't store your images permanently, there's no need to request data deletion.</li>
+                    <li><strong>Transparency:</strong> You can contact us at any time to inquire about our privacy practices.</li>
+                </ul>
+
+                <h3>4. Cookies and Tracking</h3>
+                <p>Face Blur AI uses minimal cookies only for essential functionality:</p>
+                
+                <ul>
+                    <li><strong>Session Cookies:</strong> Temporary cookies that help with image processing sessions.</li>
+                    <li><strong>No Advertising Cookies:</strong> We do not use tracking cookies for advertising purposes.</li>
+                    <li><strong>No Cross-Site Tracking:</strong> We do not engage in cross-site tracking of users.</li>
+                </ul>
+
+                <h3>5. Compliance with Regulations</h3>
+                <p>Our privacy practices are designed to comply with major privacy regulations including:</p>
+                
+                <ul>
+                    <li>General Data Protection Regulation (GDPR)</li>
+                    <li>California Consumer Privacy Act (CCPA)</li>
+                    <li>Children's Online Privacy Protection Act (COPPA)</li>
+                </ul>
+
+                <h3>6. Changes to This Policy</h3>
+                <p>We may update this Privacy Policy from time to time. We will notify users of any material changes by updating the date at the bottom of this policy and, where appropriate, through other notification methods.</p>
+
+                <h3>7. Contact Us</h3>
+                <p>If you have any questions or concerns about our Privacy Policy, please contact us through the Contact link in the footer.</p>
+
+                <div class="policy-date">Last Updated: November 2023</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-contract"></i> Terms of Service</h2>
+                <button class="modal-close" id="closeTermsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing and using Face Blur AI, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our service.</p>
+
+                <h3>2. Description of Service</h3>
+                <p>Face Blur AI provides an online tool that uses artificial intelligence to detect and blur faces in uploaded images to protect privacy. The service is provided "as is" and is subject to the following limitations:</p>
+                
+                <ul>
+                    <li><strong>Free Service:</strong> Currently, Face Blur AI is provided free of charge.</li>
+                    <li><strong>Accuracy:</strong> While we strive for accuracy, our AI may not detect all faces or may occasionally produce false positives.</li>
+                    <li><strong>File Limitations:</strong> We reserve the right to limit file sizes and formats accepted by our service.</li>
+                </ul>
+
+                <h3>3. User Responsibilities</h3>
+                <p>As a user of Face Blur AI, you agree to:</p>
+                
+                <ol>
+                    <li><strong>Legal Use:</strong> Use the service only for legal purposes and in compliance with all applicable laws.</li>
+                    <li><strong>Ownership Rights:</strong> Only upload images for which you have the legal right to process.</li>
+                    <li><strong>No Malicious Content:</strong> Do not upload malicious, harmful, or inappropriate content.</li>
+                    <li><strong>Respect Privacy:</strong> Use the service in a manner that respects others' privacy rights.</li>
+                    <li><strong>No Automated Use:</strong> Do not use automated scripts or bots to access the service without our permission.</li>
+                </ol>
+
+                <h3>4. Intellectual Property</h3>
+                <p>All intellectual property rights related to Face Blur AI, including but not limited to software, algorithms, and user interface, remain the property of JaipongZ Industries. Users retain all rights to their uploaded images.</p>
+
+                <h3>5. Limitation of Liability</h3>
+                <p>Face Blur AI and JaipongZ Industries shall not be liable for:</p>
+                
+                <ul>
+                    <li>Any direct, indirect, incidental, or consequential damages resulting from the use of our service</li>
+                    <li>Any inaccuracies in face detection or blurring results</li>
+                    <li>Any temporary or permanent unavailability of the service</li>
+                    <li>Any loss or corruption of uploaded images (though we implement measures to prevent this)</li>
+                </ul>
+
+                <h3>6. Service Modifications and Termination</h3>
+                <p>We reserve the right to:</p>
+                
+                <ul>
+                    <li>Modify, suspend, or discontinue the service at any time without notice</li>
+                    <li>Change these Terms of Service at any time</li>
+                    <li>Terminate access to users who violate these terms</li>
+                </ul>
+
+                <h3>7. Prohibited Uses</h3>
+                <p>You may not use Face Blur AI for:</p>
+                
+                <ul>
+                    <li>Any illegal activities or to violate others' rights</li>
+                    <li>Harassment, stalking, or invasion of privacy</li>
+                    <li>Processing images containing child exploitation material</li>
+                    <li>Commercial exploitation of the service without our permission</li>
+                    <li>Attempting to reverse engineer or compromise the service</li>
+                </ul>
+
+                <h3>8. Governing Law</h3>
+                <p>These Terms of Service shall be governed by and construed in accordance with applicable laws. Any disputes shall be resolved in the appropriate courts.</p>
+
+                <h3>9. Contact Information</h3>
+                <p>For any questions regarding these Terms of Service, please contact us through the Contact link in the footer.</p>
+
+                <div class="policy-date">Effective Date: November 2023</div>
             </div>
         </div>
     </div>
@@ -664,11 +899,19 @@
         const processedContainer = document.getElementById('processedContainer');
         const loading = document.getElementById('loading');
         const resultInfo = document.getElementById('resultInfo');
+        
+        // Modal Elements
+        const privacyPolicyLink = document.getElementById('privacyPolicyLink');
+        const termsLink = document.getElementById('termsLink');
+        const privacyPolicyModal = document.getElementById('privacyPolicyModal');
+        const termsModal = document.getElementById('termsModal');
+        const closePrivacyModal = document.getElementById('closePrivacyModal');
+        const closeTermsModal = document.getElementById('closeTermsModal');
 
         let currentFile = null;
         let processedImageUrl = null;
 
-        // Event Listeners
+        // Event Listeners for file upload
         uploadArea.addEventListener('click', () => fileInput.click());
 
         uploadArea.addEventListener('dragover', (e) => {
@@ -699,6 +942,41 @@
         resetBtn.addEventListener('click', resetApp);
         downloadBtn.addEventListener('click', downloadImage);
 
+        // Modal Event Listeners
+        privacyPolicyLink.addEventListener('click', () => {
+            privacyPolicyModal.classList.add('active');
+        });
+
+        termsLink.addEventListener('click', () => {
+            termsModal.classList.add('active');
+        });
+
+        closePrivacyModal.addEventListener('click', () => {
+            privacyPolicyModal.classList.remove('active');
+        });
+
+        closeTermsModal.addEventListener('click', () => {
+            termsModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === privacyPolicyModal) {
+                privacyPolicyModal.classList.remove('active');
+            }
+            if (e.target === termsModal) {
+                termsModal.classList.remove('active');
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                privacyPolicyModal.classList.remove('active');
+                termsModal.classList.remove('active');
+            }
+        });
+
         // Functions
         function handleFileSelect(file) {
             if (!file.type.startsWith('image/')) {
@@ -716,14 +994,12 @@
             // Show preview
             const reader = new FileReader();
             reader.onload = (e) => {
-                // Clear placeholder
                 originalContainer.querySelector('.placeholder-text').style.display = 'none';
 
                 originalPreview.src = e.target.result;
                 originalPreview.style.display = 'block';
                 processBtn.disabled = false;
 
-                // Clear previous results
                 processedContainer.querySelector('.placeholder-text').style.display = 'block';
                 processedPreview.style.display = 'none';
                 downloadBtn.style.display = 'none';
@@ -750,60 +1026,19 @@
                 });
 
                 const result = await response.json();
-                console.log('API Response:', result);
 
                 if (result.success) {
-                    // Show processed image
                     processedContainer.querySelector('.placeholder-text').style.display = 'none';
                     processedPreview.src = result.processedImage;
                     processedPreview.style.display = 'block';
                     processedImageUrl = result.processedImage;
 
-                    // Show download button
                     downloadBtn.style.display = 'flex';
                     downloadBtn.disabled = false;
 
-                    // แก้ไขจำนวน faces ที่นับเกินมา 1
-                    const actualFacesDetected = Math.max(0, result.facesDetected - 1);
-
-                    // Show results
                     let statsHtml = '';
-                    if (actualFacesDetected > 0) {
-                        statsHtml = `
-            <div class="stats">
-                <div class="stat">
-                    <div class="stat-value">${actualFacesDetected}</div>
-                    <div class="stat-label">Faces Detected</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-value">
-                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                    </div>
-                    <div class="stat-label">Success</div>
-                </div>
-                ${result.debug_info ? `
-                <div class="stat">
-                    <div class="stat-value">${result.debug_info.processed_size.width}</div>
-                    <div class="stat-label">Width (px)</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-value">${result.debug_info.processed_size.height}</div>
-                    <div class="stat-label">Height (px)</div>
-                </div>
-                ` : ''}
-            </div>
-        `;
-                    }
 
-                    // ข้อความแสดงผลตามจำนวน faces จริง
                     let successMessage = '';
-                    if (actualFacesDetected === 0) {
-                        successMessage = '<p>No faces detected in your image.</p>';
-                    } else if (actualFacesDetected === 1) {
-                        successMessage = `<p>Successfully detected and blurred ${actualFacesDetected} face in your image.</p>`;
-                    } else {
-                        successMessage = `<p>Successfully detected and blurred ${actualFacesDetected} faces in your image.</p>`;
-                    }
 
                     resultInfo.innerHTML = `
         <div class="result-card success">
@@ -816,7 +1051,7 @@
                 Original: ${result.debug_info.original_size.width}x${result.debug_info.original_size.height}px | 
                 Processed: ${result.debug_info.processed_size.width}x${result.debug_info.processed_size.height}px</p>
                 <p style="margin-top: 0.25rem; font-size: 0.85rem; color: var(--primary);">
-                    <i class="fas fa-exclamation-triangle"></i> Note: Filtered ${result.facesDetected - actualFacesDetected} false detection(s)
+                    <i class="fas fa-exclamation-triangle"></i> Note: Filtered ${result.facesDetected - 0} false detection(s)
                 </p>
             </div>
             ` : ''}

@@ -50,13 +50,13 @@ function processImageWithPython(imageData) {
       
       pythonProcess.stdout.on('data', (data) => {
         const dataStr = data.toString();
-        console.log('Python stdout:', dataStr);
+        // console.log('Python stdout:', dataStr);
         result += dataStr;
       });
       
       pythonProcess.stderr.on('data', (data) => {
         const errorStr = data.toString();
-        console.error('Python stderr:', errorStr);
+        // console.error('Python stderr:', errorStr);
         errorOutput += errorStr;
       });
       
@@ -66,9 +66,9 @@ function processImageWithPython(imageData) {
       });
       
       pythonProcess.on('close', (code) => {
-        console.log(`Python process exited with code: ${code}`);
-        console.log(`Full stdout: ${result}`);
-        console.log(`Full stderr: ${errorOutput}`);
+        // console.log(`Python process exited with code: ${code}`);
+        // console.log(`Full stdout: ${result}`);
+        // console.log(`Full stderr: ${errorOutput}`);
         
         if (code === 0) {
           try {
@@ -79,13 +79,13 @@ function processImageWithPython(imageData) {
             const jsonMatch = trimmedResult.match(/\{.*\}/s);
             const jsonString = jsonMatch ? jsonMatch[0] : trimmedResult;
             
-            console.log('Trying to parse JSON:', jsonString.substring(0, 200) + '...');
+            // console.log('Trying to parse JSON:', jsonString.substring(0, 200) + '...');
             
             const parsedResult = JSON.parse(jsonString);
             resolve(parsedResult);
           } catch (e) {
-            console.error('Failed to parse Python output:', e.message);
-            console.error('Raw output was:', result);
+            // console.error('Failed to parse Python output:', e.message);
+            // console.error('Raw output was:', result);
             reject(new Error(`Failed to parse Python script output: ${e.message}. Raw: ${result.substring(0, 200)}...`));
           }
         } else {
@@ -98,7 +98,7 @@ function processImageWithPython(imageData) {
         const inputData = JSON.stringify({ 
           image: imageData.substring(0, 100) + '...' // Send only part for testing
         });
-        console.log('Sending input to Python (truncated):', inputData.substring(0, 200) + '...');
+        // console.log('Sending input to Python (truncated):', inputData.substring(0, 200) + '...');
         
         // ส่งทั้งภาพจริง
         const fullInputData = JSON.stringify({ image: imageData });
